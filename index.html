@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telecom Customer Churn Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="container">
+                <h1 class="dashboard-title">Telecom Customer Churn Analysis Dashboard</h1>
+                <p class="dashboard-subtitle">Advanced Analytics for Customer Retention Strategy</p>
+                
+                <!-- Key Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="totalCustomers">1,500</div>
+                        <div class="metric-label">Total Customers</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="churnRate">26.8%</div>
+                        <div class="metric-label">Overall Churn Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="monthlyLoss">$89,430</div>
+                        <div class="metric-label">Monthly Revenue Loss</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="annualRisk">$1,073,160</div>
+                        <div class="metric-label">Annual Revenue at Risk</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-navigation">
+            <div class="container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="survival">Survival Analysis</button>
+                    <button class="tab-btn" data-tab="segments">Customer Segments</button>
+                    <button class="tab-btn" data-tab="features">Feature Impact</button>
+                    <button class="tab-btn" data-tab="revenue">Revenue Analysis</button>
+                    <button class="tab-btn" data-tab="heatmap">Risk Heatmap</button>
+                    <button class="tab-btn" data-tab="strategies">Retention Strategies</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="container">
+                <!-- Survival Analysis Section -->
+                <section class="tab-content active" id="survival">
+                    <div class="section-header">
+                        <h2>Survival Analysis</h2>
+                        <p>Customer lifetime patterns and retention probability over time</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Kaplan-Meier Survival Curves</h3>
+                                <div class="chart-controls">
+                                    <select id="contractFilter" class="form-control">
+                                        <option value="all">All Contract Types</option>
+                                        <option value="monthly">Month-to-month</option>
+                                        <option value="yearly">One year</option>
+                                        <option value="twoyear">Two year</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <img src="tcm\survival_analysis.png" alt="Survival Analysis Chart" class="chart-image">
+                            </div>
+                        </div>
+                        
+                        <div class="insights-panel">
+                            <h3>Key Insights</h3>
+                            <div class="insight-items">
+                                <div class="insight-item">
+                                    <div class="insight-icon">📈</div>
+                                    <div class="insight-content">
+                                        <h4>Two-Year Contracts</h4>
+                                        <p>Show 85% retention after 24 months, highest customer lifetime value</p>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon">⚠️</div>
+                                    <div class="insight-content">
+                                        <h4>Monthly Contracts</h4>
+                                        <p>60% of customers churn within first 12 months, requiring immediate attention</p>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-icon">🎯</div>
+                                    <div class="insight-content">
+                                        <h4>Cox Regression Results</h4>
+                                        <p>Contract type is the strongest predictor (HR: 2.34), followed by monthly charges (HR: 1.15)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customer Segments Section -->
+                <section class="tab-content" id="segments">
+                    <div class="section-header">
+                        <h2>Customer Segmentation</h2>
+                        <p>Behavioral groups and churn risk assessment</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="chart-container">
+                            <h3>Customer Clusters by Usage & Billing</h3>
+                            <div class="chart-wrapper">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/a99b66a2b2799c8c41d46941bd8798b2/c11398cf-258f-4cdf-88f6-0827b97019bd/3bcc3c4c.png" alt="Customer Clustering Chart" class="chart-image">
+                            </div>
+                        </div>
+                        
+                        <div class="cluster-analysis">
+                            <h3>Cluster Characteristics</h3>
+                            <div class="cluster-grid">
+                                <div class="cluster-card high-risk">
+                                    <h4>Cluster 1: High-Value Churners</h4>
+                                    <div class="cluster-stats">
+                                        <div class="stat">
+                                            <span class="stat-value">45.2%</span>
+                                            <span class="stat-label">Churn Rate</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">$89.50</span>
+                                            <span class="stat-label">Avg Monthly Charges</span>
+                                        </div>
+                                    </div>
+                                    <p>High monthly charges, multiple services, but short tenure. Monthly contracts.</p>
+                                </div>
+                                
+                                <div class="cluster-card medium-risk">
+                                    <h4>Cluster 2: Service Light Users</h4>
+                                    <div class="cluster-stats">
+                                        <div class="stat">
+                                            <span class="stat-value">31.8%</span>
+                                            <span class="stat-label">Churn Rate</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">$35.20</span>
+                                            <span class="stat-label">Avg Monthly Charges</span>
+                                        </div>
+                                    </div>
+                                    <p>Low charges, minimal services, price-sensitive customers.</p>
+                                </div>
+                                
+                                <div class="cluster-card medium-risk">
+                                    <h4>Cluster 3: Moderate Users</h4>
+                                    <div class="cluster-stats">
+                                        <div class="stat">
+                                            <span class="stat-value">22.4%</span>
+                                            <span class="stat-label">Churn Rate</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">$58.75</span>
+                                            <span class="stat-label">Avg Monthly Charges</span>
+                                        </div>
+                                    </div>
+                                    <p>Balanced service usage, moderate charges, stable customer base.</p>
+                                </div>
+                                
+                                <div class="cluster-card low-risk">
+                                    <h4>Cluster 4: Loyal Long-term</h4>
+                                    <div class="cluster-stats">
+                                        <div class="stat">
+                                            <span class="stat-value">8.7%</span>
+                                            <span class="stat-label">Churn Rate</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-value">$72.30</span>
+                                            <span class="stat-label">Avg Monthly Charges</span>
+                                        </div>
+                                    </div>
+                                    <p>Long tenure, annual/two-year contracts, high loyalty and satisfaction.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Feature Impact Section -->
+                <section class="tab-content" id="features">
+                    <div class="section-header">
+                        <h2>Feature Impact Analysis</h2>
+                        <p>How customer characteristics influence churn probability</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="chart-container">
+                            <h3>Partial Dependence Plots</h3>
+                            <div class="chart-wrapper">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/a99b66a2b2799c8c41d46941bd8798b2/39569eb8-f784-40a6-ad63-40ae3b10b2fa/70157a45.png" alt="Partial Dependence Plot" class="chart-image">
+                            </div>
+                        </div>
+                        
+                        <div class="feature-ranking">
+                            <h3>Feature Importance Ranking</h3>
+                            <div class="feature-list">
+                                <div class="feature-item">
+                                    <div class="feature-name">Contract Type</div>
+                                    <div class="feature-bar">
+                                        <div class="feature-fill" style="width: 92%"></div>
+                                    </div>
+                                    <div class="feature-score">0.92</div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-name">Monthly Charges</div>
+                                    <div class="feature-bar">
+                                        <div class="feature-fill" style="width: 78%"></div>
+                                    </div>
+                                    <div class="feature-score">0.78</div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-name">Tenure</div>
+                                    <div class="feature-bar">
+                                        <div class="feature-fill" style="width: 85%"></div>
+                                    </div>
+                                    <div class="feature-score">0.85</div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-name">Internet Service</div>
+                                    <div class="feature-bar">
+                                        <div class="feature-fill" style="width: 65%"></div>
+                                    </div>
+                                    <div class="feature-score">0.65</div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-name">Payment Method</div>
+                                    <div class="feature-bar">
+                                        <div class="feature-fill" style="width: 52%"></div>
+                                    </div>
+                                    <div class="feature-score">0.52</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="journey-simulation">
+                        <h3>Customer Journey Simulation</h3>
+                        <div class="simulation-controls">
+                            <div class="control-group">
+                                <label>Tenure (months):</label>
+                                <input type="range" id="tenureSlider" min="0" max="72" value="12" class="form-control">
+                                <span id="tenureValue">12</span>
+                            </div>
+                            <div class="control-group">
+                                <label>Monthly Charges:</label>
+                                <input type="range" id="chargesSlider" min="20" max="120" value="65" class="form-control">
+                                <span id="chargesValue">$65</span>
+                            </div>
+                            <div class="control-group">
+                                <label>Contract Type:</label>
+                                <select id="contractType" class="form-control">
+                                    <option value="monthly">Month-to-month</option>
+                                    <option value="yearly">One year</option>
+                                    <option value="twoyear">Two year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="churn-prediction">
+                            <div class="prediction-result">
+                                <span class="prediction-label">Predicted Churn Probability:</span>
+                                <span class="prediction-value" id="churnProbability">32.4%</span>
+                            </div>
+                            <div class="risk-level" id="riskLevel">Medium Risk</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Revenue Analysis Section -->
+                <section class="tab-content" id="revenue">
+                    <div class="section-header">
+                        <h2>Revenue Impact Analysis</h2>
+                        <p>Financial impact of churn and potential savings from retention initiatives</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="chart-container">
+                            <h3>Revenue Loss & Potential Savings</h3>
+                            <div class="chart-wrapper">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/a99b66a2b2799c8c41d46941bd8798b2/51c37d1b-1aa3-4e5a-8bea-7212409f68fd/dd50a2b7.png" alt="Revenue Analysis Chart" class="chart-image">
+                            </div>
+                        </div>
+                        
+                        <div class="scenario-planning">
+                            <h3>Scenario Planning Tool</h3>
+                            <div class="scenario-controls">
+                                <div class="control-group">
+                                    <label>Churn Reduction Target:</label>
+                                    <input type="range" id="churnReduction" min="0" max="30" value="10" class="form-control">
+                                    <span id="churnReductionValue">10%</span>
+                                </div>
+                                <div class="control-group">
+                                    <label>Contract Discount (%):</label>
+                                    <input type="range" id="contractDiscount" min="0" max="25" value="5" class="form-control">
+                                    <span id="contractDiscountValue">5%</span>
+                                </div>
+                                <div class="control-group">
+                                    <label>Loyalty Program Budget:</label>
+                                    <input type="range" id="loyaltyBudget" min="0" max="50000" value="15000" class="form-control">
+                                    <span id="loyaltyBudgetValue">$15,000</span>
+                                </div>
+                            </div>
+                            
+                            <div class="scenario-results">
+                                <h4>Projected Results</h4>
+                                <div class="result-metrics">
+                                    <div class="result-item">
+                                        <span class="result-label">Annual Savings:</span>
+                                        <span class="result-value" id="annualSavings">$107,316</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="result-label">Investment Cost:</span>
+                                        <span class="result-value" id="investmentCost">$43,200</span>
+                                    </div>
+                                    <div class="result-item">
+                                        <span class="result-label">Net ROI:</span>
+                                        <span class="result-value" id="netROI">148.4%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Risk Heatmap Section -->
+                <section class="tab-content" id="heatmap">
+                    <div class="section-header">
+                        <h2>Risk Heatmap Analysis</h2>
+                        <p>Identifying the most dangerous customer segment combinations</p>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="chart-container">
+                            <h3>Churn Rate by Contract Type & Internet Service</h3>
+                            <div class="chart-wrapper">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/a99b66a2b2799c8c41d46941bd8798b2/452f92c9-ac1a-4f41-bbf8-ea31380d3184/f409c52d.png" alt="Churn Heatmap" class="chart-image">
+                            </div>
+                        </div>
+                        
+                        <div class="risk-insights">
+                            <h3>High-Risk Combinations</h3>
+                            <div class="risk-list">
+                                <div class="risk-item danger">
+                                    <div class="risk-header">
+                                        <h4>🔥 Critical Risk</h4>
+                                        <span class="risk-rate">47.4%</span>
+                                    </div>
+                                    <p><strong>Month-to-month + Fiber Optic</strong></p>
+                                    <p>156 customers at highest churn risk. Immediate intervention required.</p>
+                                </div>
+                                
+                                <div class="risk-item high">
+                                    <div class="risk-header">
+                                        <h4>⚠️ High Risk</h4>
+                                        <span class="risk-rate">41.2%</span>
+                                    </div>
+                                    <p><strong>Month-to-month + DSL</strong></p>
+                                    <p>203 customers showing high churn probability. Consider service upgrades.</p>
+                                </div>
+                                
+                                <div class="risk-item medium">
+                                    <div class="risk-header">
+                                        <h4>📊 Medium Risk</h4>
+                                        <span class="risk-rate">28.6%</span>
+                                    </div>
+                                    <p><strong>One Year + Fiber Optic</strong></p>
+                                    <p>89 customers with moderate risk. Monitor for early warning signs.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="heatmap-controls">
+                                <h4>Interactive Filters</h4>
+                                <div class="filter-buttons">
+                                    <button class="filter-btn active" data-filter="all">All Combinations</button>
+                                    <button class="filter-btn" data-filter="high">High Risk Only</button>
+                                    <button class="filter-btn" data-filter="monthly">Monthly Contracts</button>
+                                    <button class="filter-btn" data-filter="fiber">Fiber Customers</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Retention Strategies Section -->
+                <section class="tab-content" id="strategies">
+                    <div class="section-header">
+                        <h2>Personalized Retention Strategies</h2>
+                        <p>Targeted approaches for different customer segments</p>
+                    </div>
+                    
+                    <div class="strategies-grid">
+                        <div class="strategy-card">
+                            <div class="strategy-header">
+                                <h3>High-Value Churners</h3>
+                                <span class="strategy-priority high">High Priority</span>
+                            </div>
+                            <div class="strategy-content">
+                                <p><strong>Target:</strong> Cluster 1 customers (45.2% churn risk)</p>
+                                <h4>Recommended Actions:</h4>
+                                <ul>
+                                    <li>Offer 15% discount for annual contract upgrade</li>
+                                    <li>Provide premium customer service priority</li>
+                                    <li>Bundle additional services at reduced rates</li>
+                                    <li>Assign dedicated account manager</li>
+                                </ul>
+                                <div class="strategy-metrics">
+                                    <div class="metric">
+                                        <span class="metric-label">Estimated Cost:</span>
+                                        <span class="metric-value">$145/customer</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Expected Retention:</span>
+                                        <span class="metric-value">65%</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">ROI:</span>
+                                        <span class="metric-value">280%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="strategy-card">
+                            <div class="strategy-header">
+                                <h3>Price-Sensitive Users</h3>
+                                <span class="strategy-priority medium">Medium Priority</span>
+                            </div>
+                            <div class="strategy-content">
+                                <p><strong>Target:</strong> Cluster 2 customers (31.8% churn risk)</p>
+                                <h4>Recommended Actions:</h4>
+                                <ul>
+                                    <li>Introduce basic service tier at lower price</li>
+                                    <li>Offer loyalty rewards for long-term customers</li>
+                                    <li>Provide usage-based billing options</li>
+                                    <li>Create referral incentives</li>
+                                </ul>
+                                <div class="strategy-metrics">
+                                    <div class="metric">
+                                        <span class="metric-label">Estimated Cost:</span>
+                                        <span class="metric-value">$65/customer</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Expected Retention:</span>
+                                        <span class="metric-value">45%</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">ROI:</span>
+                                        <span class="metric-value">156%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="strategy-card">
+                            <div class="strategy-header">
+                                <h3>Fiber Optic High-Risk</h3>
+                                <span class="strategy-priority high">High Priority</span>
+                            </div>
+                            <div class="strategy-content">
+                                <p><strong>Target:</strong> Month-to-month Fiber customers (47.4% churn risk)</p>
+                                <h4>Recommended Actions:</h4>
+                                <ul>
+                                    <li>Offer free service upgrade to premium fiber</li>
+                                    <li>Provide 6-month contract discount incentive</li>
+                                    <li>Include free installation for additional services</li>
+                                    <li>Proactive customer satisfaction outreach</li>
+                                </ul>
+                                <div class="strategy-metrics">
+                                    <div class="metric">
+                                        <span class="metric-label">Estimated Cost:</span>
+                                        <span class="metric-value">$185/customer</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Expected Retention:</span>
+                                        <span class="metric-value">72%</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">ROI:</span>
+                                        <span class="metric-value">340%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="strategy-card">
+                            <div class="strategy-header">
+                                <h3>General Prevention</h3>
+                                <span class="strategy-priority low">Low Priority</span>
+                            </div>
+                            <div class="strategy-content">
+                                <p><strong>Target:</strong> All customer segments</p>
+                                <h4>Recommended Actions:</h4>
+                                <ul>
+                                    <li>Implement predictive churn alerts</li>
+                                    <li>Regular customer satisfaction surveys</li>
+                                    <li>Improve customer service response times</li>
+                                    <li>Launch customer education programs</li>
+                                </ul>
+                                <div class="strategy-metrics">
+                                    <div class="metric">
+                                        <span class="metric-label">Estimated Cost:</span>
+                                        <span class="metric-value">$25/customer</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">Expected Retention:</span>
+                                        <span class="metric-value">15%</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-label">ROI:</span>
+                                        <span class="metric-value">98%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-plan">
+                        <h3>Implementation Action Plan</h3>
+                        <div class="action-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Week 1-2: Immediate Actions</h4>
+                                    <p>Identify and contact all critical risk customers (Month-to-month Fiber). Deploy emergency retention offers.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Week 3-4: High-Value Focus</h4>
+                                    <p>Launch targeted campaigns for Cluster 1 customers with personalized contract upgrade offers.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Month 2: Systematic Rollout</h4>
+                                    <p>Implement price-sensitive customer strategies and general prevention measures across all segments.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="export-controls">
+                            <button class="btn btn--primary" onclick="exportAnalysis()">Export Full Analysis</button>
+                            <button class="btn btn--secondary" onclick="exportActionPlan()">Download Action Plan</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

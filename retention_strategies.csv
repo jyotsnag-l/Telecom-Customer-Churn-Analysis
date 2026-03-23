@@ -1,0 +1,6 @@
+Segment,Criteria,Customers,Churn_Rate,Avg_Monthly_Charge,Avg_Tenure_Months,Primary_Strategy,Secondary_Strategy
+Month-to-month Fiber Optic Users,Contract: Month-to-month AND Internet: Fiber optic,255,78.4%,$87.01,21.8,Offer 12-month contract discount (15-20% off monthly charges),Provide premium tech support package for free
+Month-to-month DSL Users,Contract: Month-to-month AND Internet: DSL,212,67.5%,$58.27,22.1,Offer free upgrade to Fiber optic with 12-month commitment,Provide price freeze guarantee for 18 months
+One Year Fiber Optic Users,Contract: One year AND Internet: Fiber optic,84,63.1%,$89.74,20.5,Early renewal incentive 3 months before contract end,Upgrade to premium fiber with same pricing
+High Monthly Charge Customers,Monthly Charges > $75,410,70.7%,$90.76,20.9,Value-based pricing review and optimization,Premium customer service tier access
+New Customers (Low Tenure),Tenure < 6 months,229,77.7%,$66.74,2.7,Welcome program with onboarding support,First 6 months discount or incentive
